@@ -22,4 +22,4 @@ secretGenerator:
 images:
 - name: auth
   newName: ghcr.io/soulant23/auth
-  newTag: 425fe9b5cc1204651729c3270d780fb01c200e4a
+  newTag: 40c53e869052fa91cb361083394ed4fd9156e0d5
