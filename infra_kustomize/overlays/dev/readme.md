@@ -45,8 +45,9 @@ minikube addons enable metrics-server
 
 # Cài ArgoCD
 kubectl create namespace argocd
-kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
-kubectl wait --for=condition=available deployment/argocd-server -n argocd --timeout=300s
+kubectl apply -n argocd --server-side --force-conflicts `
+  -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+kubectl wait --for=condition=available deployment/argocd-server -n argocd --timeout=180s
 
 # Namespace + secret (không nằm trong Git)
 kubectl apply -f infra_kustomize/base/namespace.yaml
