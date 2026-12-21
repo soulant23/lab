@@ -24,7 +24,7 @@ spec:
       containers:
         - name: auth
           image: auth
-          imagePullPolicy: Never
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000
           lifecycle:
