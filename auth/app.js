@@ -18,6 +18,10 @@ app.get('/api/auth/config', (req, res) => {
     });
 });
 
+app.get('/api/auth/ready', (req, res) => {
+    res.json({ status: 'READY' });
+});
+
 const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(`Server running on port ${PORT}`);
 });
