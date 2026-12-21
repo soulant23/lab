@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - namespace.yaml
+  - mongo/service.yaml
+  - mongo/statefulset.yaml
+  - auth/deployment.yaml
+  - auth/service.yaml
+  - auth/hpa.yaml
+  - renewal/deployment.yaml
+  - renewal/service.yaml
+  - ingress/ingress.yaml
+  - policy/network-policy.yaml
+  - policy/default-deny.yaml

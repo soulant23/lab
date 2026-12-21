@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: renewal
+  namespace: demo
+  labels:
+    app: renewal
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: renewal
+  template:
+    metadata:
+      labels:
+        app: renewal
+    spec:
+      terminationGracePeriodSeconds: 60
+      containers:
+        - name: renewal
+          image: renewal:latest        # đổi theo tên image bạn đã build
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - secretRef:
+                name: lab3-secret
+          env:
+            - name: RENEWAL_SHARD_COUNT
+              value: "5"
+            - name: RENEWAL_T1_TRIGGER_ENABLED
+              value: "false"
+            - name: JAVA_TOOL_OPTIONS
+              value: "-XX:MaxRAMPercentage=70"
+          readinessProbe:
+            httpGet:
+              path: /api/renewal/actuator/health/readiness
+              port: 8080
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/renewal/actuator/health/liveness
+              port: 8080
+            initialDelaySeconds: 40
+            periodSeconds: 20
+          resources:
+            requests:
+              memory: 512Mi
+              cpu: 250m
+            limits:
+              memory: 768Mi

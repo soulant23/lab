@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: renewal
+  namespace: demo
+spec:
+  type: ClusterIP
+  selector:
+    app: renewal
+  ports:
+    - port: 8080
+      targetPort: 8080

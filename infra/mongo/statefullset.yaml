@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mongo
+  namespace: demo
+spec:
+  serviceName: mongo
+  replicas: 3
+  podManagementPolicy: Parallel      # 3 Pod lên cùng lúc, khỏi chờ tuần tự
+  selector:
+    matchLabels:
+      app: mongo
+  template:
+    metadata:
+      labels:
+        app: mongo
+    spec:
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        fsGroup: 999                 # để user mongo đọc được keyfile/volume
+      containers:
+        - name: mongo
+          image: mongo:7
+          command:
+            - bash
+            - -c
+            - |
+              cp /etc/keyfile-src/keyfile /data/keyfile
+              chmod 400 /data/keyfile
+              chown mongodb:mongodb /data/keyfile
+              exec docker-entrypoint.sh mongod --replSet rs0 --bind_ip_all --keyFile /data/keyfile
+          ports:
+            - containerPort: 27017
+          envFrom:
+            - secretRef:
+                name: mongo-secret
+          volumeMounts:
+            - name: data
+              mountPath: /data/db
+            - name: keyfile-src
+              mountPath: /etc/keyfile-src
+          readinessProbe:
+            exec:
+              command: ["mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests: { memory: 256Mi, cpu: 100m }
+            limits: { memory: 512Mi }
+      volumes:
+        - name: keyfile-src
+          secret:
+            secretName: mongo-keyfile
+            defaultMode: 0400
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 1Gi

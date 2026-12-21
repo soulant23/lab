@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth
+  namespace: demo
+  labels:
+    app: auth
+spec:
+  # replicas do HPA quản lý
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: auth
+  template:
+    metadata:
+      labels:
+        app: auth
+    spec:
+      terminationGracePeriodSeconds: 60
+      containers:
+        - name: auth
+          image: auth
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 3000
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "5"]
+          readinessProbe:
+            httpGet:
+              path: /api/auth/health         # đổi theo endpoint thật của auth
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              memory: 192Mi
+              cpu: 250m
+            limits:
+              memory: 384Mi
+          envFrom:
+            - configMapRef:
+                name: auth-config
