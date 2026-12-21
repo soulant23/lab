@@ -4,21 +4,22 @@ kind: Kustomization
 namespace: demo
 
 resources:
-  - ../../base
+- ../../base
 
 configMapGenerator:
-  - name: auth-config
-    envs:
-      - auth-dev.env
+- envs:
+  - auth-dev.env
+  name: auth-config
 
 secretGenerator:
-  - name: mongo-secret
-    literals:
-      - MONGO_INITDB_ROOT_USERNAME=admin
-      - MONGO_INITDB_ROOT_PASSWORD=changeme
-  - name: lab3-secret
-    literals:
-      - MONGODB_URI=mongodb://admin:changeme@mongo-0.mongo.demo.svc.cluster.local:27017,mongo-1.mongo.demo.svc.cluster.local:27017,mongo-2.mongo.demo.svc.cluster.local:27017/test?replicaSet=rs0&authSource=admin
-
-# generatorOptions:
-#   disableNameSuffixHash: true
+- literals:
+  - MONGO_INITDB_ROOT_USERNAME=admin
+  - MONGO_INITDB_ROOT_PASSWORD=changeme
+  name: mongo-secret
+- literals:
+  - MONGODB_URI=mongodb://admin:changeme@mongo-0.mongo.demo.svc.cluster.local:27017,mongo-1.mongo.demo.svc.cluster.local:27017,mongo-2.mongo.demo.svc.cluster.local:27017/test?replicaSet=rs0&authSource=admin
+  name: lab3-secret
+images:
+- name: auth
+  newName: ghcr.io/soulant23/auth
+  newTag: 425fe9b5cc1204651729c3270d780fb01c200e4a
