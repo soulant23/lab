@@ -25,8 +25,12 @@ logs/
 # Environment / local secrets
 .env
 .env.*
-!.env.example
+*.env
 *.local.env
+!.env.example
+
+# K8s local secrets/keys
+**/keyfile
 
 # IDE / Editor
 .idea/
