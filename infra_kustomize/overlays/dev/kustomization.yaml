@@ -22,7 +22,7 @@ secretGenerator:
 images:
 - name: auth
   newName: ghcr.io/soulant23/auth
-  newTag: 40c53e869052fa91cb361083394ed4fd9156e0d5
+  newTag: c2073cc1b79776684aeb701b9c8c5a0085e4d044
 - name: renewal
   newName: ghcr.io/soulant23/renewal
   newTag: 929ee07571f95321b5b1070ad3cdddd122900af0
