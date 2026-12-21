@@ -23,3 +23,6 @@ images:
 - name: auth
   newName: ghcr.io/soulant23/auth
   newTag: 40c53e869052fa91cb361083394ed4fd9156e0d5
+- name: renewal
+  newName: ghcr.io/soulant23/renewal
+  newTag: 929ee07571f95321b5b1070ad3cdddd122900af0
