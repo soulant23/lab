@@ -23,8 +23,8 @@ spec:
       terminationGracePeriodSeconds: 60
       containers:
         - name: renewal
-          image: renewal:latest        # đổi theo tên image bạn đã build
-          imagePullPolicy: Never
+          image: renewal
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
           envFrom:
